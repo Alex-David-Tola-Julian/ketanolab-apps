@@ -18,10 +18,25 @@ Este documento no emite hallazgos firmados ni aceptación del destinatario. Los 
 | Verificación | Resultado | Cómo repetirla |
 |---|---|---|
 | Huellas de evidencia | 119 evidencias en 5 registros; 0 duplicados, 0 archivos faltantes, 0 huellas distintas | `npm run audit:dat-verify` |
+| Huellas de capturas de pantalla completa | 11 imágenes de `capturas-reales/`, 0 fallos | `npm run audit:dat-verify` |
 | Sintaxis y enlaces | Correctos | `npm run check` |
 | Pruebas automatizadas del proyecto | 44 de 44 pasan | `npm test` |
 
 La verificación de huellas prueba que los archivos de `artifacts/` no cambiaron desde que se registraron. No prueba que el procedimiento sea correcto: eso lo revisa la sección 5.
+
+### Capturas de pantalla completa (Anexo F de cada informe)
+
+Los recortes de JSON del lote original no mostraban dirección, hora ni la interfaz. El 7 de diciembre de 2026, de 14:59 a 15:06 (America/La_Paz), se repitió el procedimiento en un entorno aislado (copia del proyecto, bases nuevas, loopback) y se capturó la pantalla completa de Edge y de la consola, con barra de dirección o comando y hora del sistema visibles.
+
+| Papel | Capturas | Qué muestran |
+|---|---|---|
+| LC-DAT-01 | 1 | Contraste estructural de VíaPass: sin índice único sobre `event_id` en vulnerable y con `unique_crossing_event` en corregido |
+| LC-DAT-02 | 2 | CM-04 en la interfaz de Chiqui Market: pedido de Bs 0,01 en vulnerable y de Bs 65,00 en corregido |
+| LC-DAT-03 | 2 | VP-04 en la interfaz de VíaPass: tres cargos de Bs 8,00 con la misma referencia en vulnerable y uno en corregido |
+| LC-DAT-04 | 1 | Cuatro copias con SHA-256, integridad y conteos |
+| LC-DAT-05 | 5 | Estado alterado, restauración con puertos cerrados (304 y 323 ms), 4 de 4 SHA-256 iguales a la copia, y estado recuperado |
+
+Alcance: es una ejecución nueva, no sustituye la evidencia del lote original ni se atribuye a ella. Los resultados coinciden con los del lote original en cada caso reproducido. URL o comando, hora local, UTC y SHA-256 de cada imagen están en [REGISTRO_CAPTURAS_REALES.csv](REGISTRO_CAPTURAS_REALES.csv); las imágenes, los pasos y los registros de la ejecución están en `capturas-reales/`. No se retocaron píxeles. Los tiempos de 304 y 323 ms son una sola medición por modo. Una primera tanda de capturas de escritorio incluyó otras ventanas y se eliminó sin conservarla; las definitivas se tomaron con la ventana de auditoría al frente, verificado por programa antes de cada captura.
 
 ## 2. Cobertura frente al programa y a los criterios
 

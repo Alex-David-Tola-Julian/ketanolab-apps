@@ -1,0 +1,2 @@
+powershell -NoProfile -Command '$pids=Get-NetTCPConnection -LocalPort 8081,8082,8181,8182 -State Listen -ErrorAction SilentlyContinue | select -Expand OwningProcess -Unique; $pids|%{Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue}; Get-CimInstance Win32_Process | ?{$_.Name -eq "node.exe" -and $_.CommandLine -like "*lab.mjs start*"} | %{Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue}'
+sleep 2
