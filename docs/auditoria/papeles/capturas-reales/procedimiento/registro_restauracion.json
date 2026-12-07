@@ -1,0 +1,142 @@
+[
+ {
+  "k": "copias",
+  "at": "2026-12-07T19:03:10.702Z",
+  "v": {
+   "vulnerable": "2026-12-07T19-02-26-311Z",
+   "secure": "2026-12-07T19-02-26-702Z"
+  }
+ },
+ {
+  "k": "health 8081",
+  "at": "2026-12-07T19:03:18.825Z",
+  "v": {
+   "ok": true,
+   "system": "LAB-A",
+   "database": "ok"
+  }
+ },
+ {
+  "k": "health 8082",
+  "at": "2026-12-07T19:03:18.840Z",
+  "v": {
+   "ok": true,
+   "system": "LAB-B",
+   "database": "ok"
+  }
+ },
+ {
+  "k": "health 8181",
+  "at": "2026-12-07T19:03:18.852Z",
+  "v": {
+   "ok": true,
+   "system": "LAB-A",
+   "database": "ok"
+  }
+ },
+ {
+  "k": "health 8182",
+  "at": "2026-12-07T19:03:18.866Z",
+  "v": {
+   "ok": true,
+   "system": "LAB-B",
+   "database": "ok"
+  }
+ },
+ {
+  "k": "vulnerable login",
+  "at": "2026-12-07T19:03:20.815Z",
+  "v": 200
+ },
+ {
+  "k": "vulnerable pedido posterior a la copia",
+  "at": "2026-12-07T19:03:20.837Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 1004,
+    "total_cents": 6500
+   }
+  }
+ },
+ {
+  "k": "secure login",
+  "at": "2026-12-07T19:03:28.446Z",
+  "v": 200
+ },
+ {
+  "k": "secure pedido posterior a la copia",
+  "at": "2026-12-07T19:03:28.466Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 1004,
+    "total_cents": 6500
+   }
+  }
+ },
+ {
+  "k": "health 8081",
+  "at": "2026-12-07T19:04:09.386Z",
+  "v": {
+   "ok": true,
+   "system": "LAB-A",
+   "database": "ok"
+  }
+ },
+ {
+  "k": "health 8082",
+  "at": "2026-12-07T19:04:09.397Z",
+  "v": {
+   "ok": true,
+   "system": "LAB-B",
+   "database": "ok"
+  }
+ },
+ {
+  "k": "health 8181",
+  "at": "2026-12-07T19:04:09.409Z",
+  "v": {
+   "ok": true,
+   "system": "LAB-A",
+   "database": "ok"
+  }
+ },
+ {
+  "k": "health 8182",
+  "at": "2026-12-07T19:04:09.424Z",
+  "v": {
+   "ok": true,
+   "system": "LAB-B",
+   "database": "ok"
+  }
+ },
+ {
+  "k": "vulnerable pedidos tras restaurar",
+  "at": "2026-12-07T19:04:11.373Z",
+  "v": [
+   [
+    1003,
+    1
+   ],
+   [
+    1001,
+    11300
+   ]
+  ]
+ },
+ {
+  "k": "secure pedidos tras restaurar",
+  "at": "2026-12-07T19:04:18.778Z",
+  "v": [
+   [
+    1003,
+    6500
+   ],
+   [
+    1001,
+    11300
+   ]
+  ]
+ }
+]

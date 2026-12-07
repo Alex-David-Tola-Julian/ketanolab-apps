@@ -19,7 +19,7 @@ npm ci --ignore-scripts
 npm run lab
 ```
 
-En Windows se detecta PHP en `C:/xampp/php/php.exe`. Si está en otro lugar, define `PHP_BIN` antes de ejecutar. En PowerShell:
+En Windows los comandos usan `PHP_BIN` si está definido; en caso contrario buscan primero una copia portátil en `runtime/tools/php/php.exe` y después `C:/xampp/php/php.exe`. La copia portátil debe incluir su propio `php.ini` con `pdo_sqlite` habilitado y permanece fuera de Git. Si PHP está en otro lugar, define `PHP_BIN` antes de ejecutar. En PowerShell:
 
 ```powershell
 $env:PHP_BIN = 'C:/ruta/php/php.exe'
@@ -80,6 +80,7 @@ flowchart LR
 | `npm run preview` | Demostración visual segura en puerto 4173 |
 | `npm run build:preview` | Genera únicamente los archivos estáticos de `dist/` |
 | `npm run baseline` | Manifiesto de versiones, commit y hashes para el expediente |
+| `npm run audit:dat01` | Inspección estructural local de las cuatro bases; evidencia DAT y pruebas SQL revertidas |
 | `npm run capture -- --system=LAB-A --mode=vulnerable --path=/api/products --paper=LC-COD-01` | Respuesta HTTP local identificada y con huella para evidencia |
 
 ## Restaurar datos de práctica

@@ -1,0 +1,248 @@
+[
+ {
+  "k": "vulnerable.chiqui.login",
+  "at": "2026-12-07T18:59:43.706Z",
+  "v": 200
+ },
+ {
+  "k": "vulnerable.chiqui.checkout_price1",
+  "at": "2026-12-07T18:59:43.726Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 1003,
+    "total_cents": 1
+   }
+  }
+ },
+ {
+  "k": "vulnerable.via.lucia",
+  "at": "2026-12-07T18:59:49.478Z",
+  "v": 200
+ },
+ {
+  "k": "vulnerable.via.topup5000",
+  "at": "2026-12-07T18:59:49.490Z",
+  "v": 201
+ },
+ {
+  "k": "vulnerable.via.operador",
+  "at": "2026-12-07T18:59:49.577Z",
+  "v": 200
+ },
+ {
+  "k": "vulnerable.via.paso1.veh101",
+  "at": "2026-12-07T18:59:49.588Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 3,
+    "event_id": "AUD-REPLAY-01",
+    "charged_cents": 800
+   }
+  }
+ },
+ {
+  "k": "vulnerable.via.paso2.veh101",
+  "at": "2026-12-07T18:59:49.597Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 4,
+    "event_id": "AUD-REPLAY-01",
+    "charged_cents": 800
+   }
+  }
+ },
+ {
+  "k": "vulnerable.via.paso3.veh101",
+  "at": "2026-12-07T18:59:49.608Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 5,
+    "event_id": "AUD-REPLAY-01",
+    "charged_cents": 800
+   }
+  }
+ },
+ {
+  "k": "vulnerable.via.paso4.veh201",
+  "at": "2026-12-07T18:59:49.618Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 6,
+    "event_id": "AUD-REPLAY-01",
+    "charged_cents": 800
+   }
+  }
+ },
+ {
+  "k": "vulnerable.via.lucia2",
+  "at": "2026-12-07T18:59:49.713Z",
+  "v": 200
+ },
+ {
+  "k": "vulnerable.via.ledger",
+  "at": "2026-12-07T18:59:49.721Z",
+  "v": [
+   [
+    "paso",
+    -800
+   ],
+   [
+    "paso",
+    -800
+   ],
+   [
+    "paso",
+    -800
+   ],
+   [
+    "recarga",
+    5000
+   ],
+   [
+    "ajuste_apertura",
+    -1700
+   ],
+   [
+    "paso",
+    -800
+   ],
+   [
+    "recarga",
+    15000
+   ]
+  ]
+ },
+ {
+  "k": "vulnerable.via.saldo",
+  "at": "2026-12-07T18:59:49.726Z",
+  "v": 15100
+ },
+ {
+  "k": "secure.chiqui.login",
+  "at": "2026-12-07T18:59:56.214Z",
+  "v": 200
+ },
+ {
+  "k": "secure.chiqui.checkout_price1",
+  "at": "2026-12-07T18:59:56.234Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 1003,
+    "total_cents": 6500
+   }
+  }
+ },
+ {
+  "k": "secure.via.lucia",
+  "at": "2026-12-07T19:00:01.997Z",
+  "v": 200
+ },
+ {
+  "k": "secure.via.topup5000",
+  "at": "2026-12-07T19:00:02.008Z",
+  "v": 201
+ },
+ {
+  "k": "secure.via.operador",
+  "at": "2026-12-07T19:00:02.094Z",
+  "v": 200
+ },
+ {
+  "k": "secure.via.paso1.veh101",
+  "at": "2026-12-07T19:00:02.106Z",
+  "v": {
+   "status": 201,
+   "body": {
+    "id": 3,
+    "event_id": "AUD-REPLAY-01",
+    "charged_cents": 800
+   }
+  }
+ },
+ {
+  "k": "secure.via.paso2.veh101",
+  "at": "2026-12-07T19:00:02.112Z",
+  "v": {
+   "status": 200,
+   "body": {
+    "id": 3,
+    "event_id": "AUD-REPLAY-01",
+    "vehicle_id": 101,
+    "user_id": 1,
+    "station": "Achica Arriba",
+    "charged_cents": 800,
+    "created_at": "2026-12-07T19:00:02.100Z",
+    "replayed": true
+   }
+  }
+ },
+ {
+  "k": "secure.via.paso3.veh101",
+  "at": "2026-12-07T19:00:02.118Z",
+  "v": {
+   "status": 200,
+   "body": {
+    "id": 3,
+    "event_id": "AUD-REPLAY-01",
+    "vehicle_id": 101,
+    "user_id": 1,
+    "station": "Achica Arriba",
+    "charged_cents": 800,
+    "created_at": "2026-12-07T19:00:02.100Z",
+    "replayed": true
+   }
+  }
+ },
+ {
+  "k": "secure.via.paso4.veh201",
+  "at": "2026-12-07T19:00:02.124Z",
+  "v": {
+   "status": 409,
+   "body": {
+    "error": "El evento pertenece a otro paso."
+   }
+  }
+ },
+ {
+  "k": "secure.via.lucia2",
+  "at": "2026-12-07T19:00:02.203Z",
+  "v": 200
+ },
+ {
+  "k": "secure.via.ledger",
+  "at": "2026-12-07T19:00:02.209Z",
+  "v": [
+   [
+    "paso",
+    -800
+   ],
+   [
+    "recarga",
+    5000
+   ],
+   [
+    "ajuste_apertura",
+    -1700
+   ],
+   [
+    "paso",
+    -800
+   ],
+   [
+    "recarga",
+    15000
+   ]
+  ]
+ },
+ {
+  "k": "secure.via.saldo",
+  "at": "2026-12-07T19:00:02.214Z",
+  "v": 16700
+ }
+]

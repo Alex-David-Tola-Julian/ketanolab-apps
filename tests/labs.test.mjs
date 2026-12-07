@@ -2,11 +2,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:net';
-import {mkdtempSync,mkdirSync,existsSync,readFileSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {php} from '../scripts/php.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
-const php=process.env.PHP_BIN||(process.platform==='win32'&&existsSync('C:/xampp/php/php.exe')?'C:/xampp/php/php.exe':'php');
 async function freePort(){return new Promise((r,j)=>{const s=createServer();s.on('error',j);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>r(p));});});}
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 class Client{

@@ -1,0 +1,13 @@
+papel,caso,modo,evento,http,nuevo_paso,nuevo_movimiento,cargo_centavos,estado_sin_cambios,mismo_registro,control_satisfactorio,evidencia
+"LC-DAT-03","P01","vulnerable","E1","201","1","1","800","false","","true","EV-DAT-03-006"
+"LC-DAT-03","P02","vulnerable","E1","201","1","1","800","false","false","false","EV-DAT-03-007"
+"LC-DAT-03","P03","vulnerable","E1","201","1","1","800","false","false","false","EV-DAT-03-008"
+"LC-DAT-03","P04","vulnerable","E1","201","1","1","800","false","","false","EV-DAT-03-009"
+"LC-DAT-03","P05","vulnerable","E1","201","1","1","800","false","","false","EV-DAT-03-010"
+"LC-DAT-03","P06","vulnerable","E2","201","1","1","800","false","","true","EV-DAT-03-011"
+"LC-DAT-03","P01","secure","E1","201","1","1","800","false","","true","EV-DAT-03-015"
+"LC-DAT-03","P02","secure","E1","200","0","0","0","true","true","true","EV-DAT-03-016"
+"LC-DAT-03","P03","secure","E1","200","0","0","0","true","true","true","EV-DAT-03-017"
+"LC-DAT-03","P04","secure","E1","409","0","0","0","true","","true","EV-DAT-03-018"
+"LC-DAT-03","P05","secure","E1","409","0","0","0","true","","true","EV-DAT-03-019"
+"LC-DAT-03","P06","secure","E2","201","1","1","800","false","","true","EV-DAT-03-020"

@@ -1,0 +1,123 @@
+[
+ {
+  "id": "CAP-REAL-DAT01-estructura",
+  "papel": "LC-DAT-01",
+  "vent": "Terminal",
+  "ref": "node ../pasos/estructura.mjs; node ../pasos/verificar_copia.mjs",
+  "desc": "VíaPass: 6 tablas y 4 FK declaradas en ambos modos, integrity_check=ok y 0 violaciones; en vulnerable no existe índice único sobre event_id, en corregido existe unique_crossing_event(event_id).",
+  "utc": "2026-12-07T19:05:20.394Z",
+  "local": "2026-12-07 15:05:20",
+  "sha": "bdc7cc7d593b013046a21ac16b4e35b1cb6d77a2026800a784f1c0bb1cbb8264",
+  "file": "capturas-reales/CAP-REAL-DAT01-estructura.png"
+ },
+ {
+  "id": "CAP-REAL-DAT02-CM04-vulnerable",
+  "papel": "LC-DAT-02",
+  "vent": "Edge 127.0.0.1:8081",
+  "ref": "http://127.0.0.1:8081/?pedidos=vulnerable#pedidos",
+  "desc": "Chiqui Market vulnerable, CM-04: tras enviar price_cents=1 para el producto 1, \"Mis pedidos\" muestra el pedido #1003 por Bs 0,01.",
+  "utc": "2026-12-07T18:59:47.830Z",
+  "local": "2026-12-07 14:59:47",
+  "sha": "35c7449b021423a249134ec6f1e5717c45b982a29dafed37628f02fa35758eaf",
+  "file": "capturas-reales/CAP-REAL-DAT02-CM04-vulnerable.png"
+ },
+ {
+  "id": "CAP-REAL-DAT02-CM04-secure",
+  "papel": "LC-DAT-02",
+  "vent": "Edge 127.0.0.1:8181",
+  "ref": "http://127.0.0.1:8181/?pedidos=secure#pedidos",
+  "desc": "Chiqui Market corregido, CM-04: con el mismo envío (price_cents=1) el pedido #1003 se registra por Bs 65,00, el precio del servidor.",
+  "utc": "2026-12-07T19:00:00.363Z",
+  "local": "2026-12-07 15:00:00",
+  "sha": "cd4a290d3f995b4e5799b50500fa63ddba4344e1b1fc73699d50b799b0b80a21",
+  "file": "capturas-reales/CAP-REAL-DAT02-CM04-secure.png"
+ },
+ {
+  "id": "CAP-REAL-DAT03-VP04-vulnerable",
+  "papel": "LC-DAT-03",
+  "vent": "Edge 127.0.0.1:8082",
+  "ref": "http://127.0.0.1:8082/?mov=vulnerable#movimientos",
+  "desc": "VíaPass vulnerable, VP-04: el evento AUD-REPLAY-01 enviado tres veces para el vehículo 101 aparece como tres pasos de -Bs 8,00 en Movimientos; también se ve la recarga de Bs 50,00 (LC-DAT-02, B01).",
+  "utc": "2026-12-07T18:59:54.271Z",
+  "local": "2026-12-07 14:59:54",
+  "sha": "c757c7231048c524428d7f79691b6c1a40fc8f25ee5222468e5f41810d565484",
+  "file": "capturas-reales/CAP-REAL-DAT03-VP04-vulnerable.png"
+ },
+ {
+  "id": "CAP-REAL-DAT03-VP04-secure",
+  "papel": "LC-DAT-03",
+  "vent": "Edge 127.0.0.1:8182",
+  "ref": "http://127.0.0.1:8182/?mov=secure#movimientos",
+  "desc": "VíaPass corregido, VP-04: el mismo evento AUD-REPLAY-01 enviado tres veces genera un solo paso de -Bs 8,00; los reenvíos devolvieron 200 con el registro previo y la colisión con otro vehículo devolvió 409.",
+  "utc": "2026-12-07T19:00:06.640Z",
+  "local": "2026-12-07 15:00:06",
+  "sha": "7c393f67379ffaf18b7b0a123fca86ad807c842a131c65e668e870c5ade9d123",
+  "file": "capturas-reales/CAP-REAL-DAT03-VP04-secure.png"
+ },
+ {
+  "id": "CAP-REAL-DAT04-copia",
+  "papel": "LC-DAT-04",
+  "vent": "Terminal",
+  "ref": "node scripts/lab.mjs backup --mode=vulnerable|secure; Get-FileHash; node ../pasos/verificar_copia.mjs backups",
+  "desc": "Cuatro copias SQLite creadas con el comando existente, con su SHA-256, integrity_check=ok, 0 violaciones de FK y conteos por tabla.",
+  "utc": "2026-12-07T19:02:38.763Z",
+  "local": "2026-12-07 15:02:38",
+  "sha": "2d63397c4c8429ec61ef4a761cca834394fa0680424364112e02f0dab2d1544c",
+  "file": "capturas-reales/CAP-REAL-DAT04-copia.png"
+ },
+ {
+  "id": "CAP-REAL-DAT05-alterado-vulnerable",
+  "papel": "LC-DAT-05",
+  "vent": "Edge 127.0.0.1:8081",
+  "ref": "http://127.0.0.1:8081/?pedidos-alterado=vulnerable#pedidos",
+  "desc": "Chiqui Market vulnerable, estado alterado: después de la copia se registró el pedido #1004 por Bs 65,00.",
+  "utc": "2026-12-07T19:03:26.486Z",
+  "local": "2026-12-07 15:03:26",
+  "sha": "19c22ca038a357e99b1436fb42eb857be75e8f5c9b06bdc8ae2141e3ea0aab4a",
+  "file": "capturas-reales/CAP-REAL-DAT05-alterado-vulnerable.png"
+ },
+ {
+  "id": "CAP-REAL-DAT05-alterado-secure",
+  "papel": "LC-DAT-05",
+  "vent": "Edge 127.0.0.1:8181",
+  "ref": "http://127.0.0.1:8181/?pedidos-alterado=secure#pedidos",
+  "desc": "Chiqui Market corregido, estado alterado: después de la copia se registró el pedido #1004 por Bs 65,00.",
+  "utc": "2026-12-07T19:03:33.120Z",
+  "local": "2026-12-07 15:03:33",
+  "sha": "9b6ed5c6a0eea81abd23f8d1b3b59a0a96f253f8d3bd7ab8e9cfad5512c50054",
+  "file": "capturas-reales/CAP-REAL-DAT05-alterado-secure.png"
+ },
+ {
+  "id": "CAP-REAL-DAT05-restauracion",
+  "papel": "LC-DAT-05",
+  "vent": "Terminal",
+  "ref": "node scripts/lab.mjs restore --mode=vulnerable|secure --from=backups/... --confirm=RESTORE",
+  "desc": "Con los puertos cerrados (0 listeners) se restauraron las copias; el comando tardó 304 ms en vulnerable y 323 ms en corregido; los conteos vuelven a orders=3 y el SHA-256 restaurado es IGUAL al de la copia en las cuatro bases.",
+  "utc": "2026-12-07T19:03:59.267Z",
+  "local": "2026-12-07 15:03:59",
+  "sha": "44396d22757058d4d1908f91e330fe07a29692737cf871d6c1db36005d83c6c5",
+  "file": "capturas-reales/CAP-REAL-DAT05-restauracion.png"
+ },
+ {
+  "id": "CAP-REAL-DAT05-recuperado-vulnerable",
+  "papel": "LC-DAT-05",
+  "vent": "Edge 127.0.0.1:8081",
+  "ref": "http://127.0.0.1:8081/?pedidos-recuperado=vulnerable#pedidos",
+  "desc": "Chiqui Market vulnerable, estado recuperado: tras reiniciar el servicio desaparece el pedido #1004 y quedan #1003 (Bs 0,01) y #1001.",
+  "utc": "2026-12-07T19:04:16.834Z",
+  "local": "2026-12-07 15:04:16",
+  "sha": "579687782b131bc29993e6f14a66250cd00e299e9845ce4de4195c91bd9aa298",
+  "file": "capturas-reales/CAP-REAL-DAT05-recuperado-vulnerable.png"
+ },
+ {
+  "id": "CAP-REAL-DAT05-recuperado-secure",
+  "papel": "LC-DAT-05",
+  "vent": "Edge 127.0.0.1:8181",
+  "ref": "http://127.0.0.1:8181/?pedidos-recuperado=secure#pedidos",
+  "desc": "Chiqui Market corregido, estado recuperado: tras reiniciar el servicio desaparece el pedido #1004 y quedan #1003 (Bs 65,00) y #1001.",
+  "utc": "2026-12-07T19:04:23.375Z",
+  "local": "2026-12-07 15:04:23",
+  "sha": "43a7525e37dcd561205bd2150e211950386b7b4c87c3b8a19a2c6542b20294b6",
+  "file": "capturas-reales/CAP-REAL-DAT05-recuperado-secure.png"
+ }
+]
