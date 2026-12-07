@@ -3,10 +3,10 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync,copyFileSync,rmSync,real
 import {resolve,dirname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {sync} from './sync-assets.mjs';
+import {php} from './php.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const command=process.argv[2]||'start';const flags=Object.fromEntries(process.argv.slice(3).filter(v=>v.startsWith('--')).map(v=>v.slice(2).split('=')));
 const mode=flags.mode||'secure';if(!['secure','vulnerable'].includes(mode))throw new Error('Modo: secure o vulnerable.');
-const php=process.env.PHP_BIN||(process.platform==='win32'&&existsSync('C:/xampp/php/php.exe')?'C:/xampp/php/php.exe':'php');
 const runtime=resolve(root,'runtime',mode);mkdirSync(runtime,{recursive:true});
 const baseEnv={...process.env,LAB_MODE:mode,LAB_ALLOW_VULNERABLE:mode==='vulnerable'?'1':'0'};
 const envFor=name=>({...baseEnv,LAB_DB_PATH:resolve(runtime,name+'.sqlite')});

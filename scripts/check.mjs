@@ -2,7 +2,7 @@ import {spawnSync} from 'node:child_process';
 import {readdirSync,statSync,existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {root} from './sync-assets.mjs';
-const php=process.env.PHP_BIN||(process.platform==='win32'&&existsSync('C:/xampp/php/php.exe')?'C:/xampp/php/php.exe':'php');
+import {php} from './php.mjs';
 function files(dir){return readdirSync(dir).filter(n=>!['.git','runtime','backups','dist','node_modules','artifacts','legacy'].includes(n)).flatMap(n=>statSync(resolve(dir,n)).isDirectory()?files(resolve(dir,n)):[resolve(dir,n)]);}
 let errors=0;
 for(const file of files(resolve(root,'apps')).concat(files(resolve(root,'scripts')),files(resolve(root,'shared')),files(resolve(root,'tests')))){
