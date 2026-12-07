@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.0.0 <25" },
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
   "scripts": {
     "start": "node scripts/lab.mjs start",
     "lab": "node scripts/lab.mjs start --mode=vulnerable",
@@ -15,6 +17,10 @@
     "build:preview": "node scripts/build-preview.mjs",
     "baseline": "node scripts/baseline.mjs",
     "audit:dat01": "node scripts/audit-dat-01.mjs --execute",
+    "audit:dat02": "node scripts/audit-dat-02.mjs --execute",
+    "audit:dat03": "node scripts/audit-dat-03.mjs --execute",
+    "audit:dat04": "node scripts/audit-dat-04.mjs --execute",
+    "audit:dat05": "node scripts/audit-dat-05.mjs --execute",
     "audit:dat-verify": "node scripts/verify-dat-evidence.mjs",
     "capture": "node scripts/capture.mjs",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",

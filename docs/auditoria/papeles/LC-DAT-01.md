@@ -3,7 +3,7 @@
 | Campo | Registro |
 |---|---|
 | Referencia | LC-DAT-01, legajo corriente, dominio DAT |
-| Versión del papel | 1.0, borrador técnico para revisión |
+| Versión del papel | 1.3, borrador técnico para revisión |
 | Estado | Ejecución técnica terminada; validación del responsable y revisión independiente pendientes |
 | Responsable asignado | Jhamil Calixto Mamani Quea |
 | Elaboración y ejecución técnica | Codex, asistencia técnica solicitada por el responsable; sin firma atribuida a Jhamil |
