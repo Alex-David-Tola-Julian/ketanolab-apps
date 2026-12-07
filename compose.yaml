@@ -1,0 +1,47 @@
+name: ketanolab-audit-labs
+services:
+  chiqui-lab:
+    profiles: [lab]
+    build: {context: ., dockerfile: apps/chiqui-market/Dockerfile}
+    ports: ["127.0.0.1:8081:8081"]
+    environment: {LAB_MODE: vulnerable, LAB_ALLOW_VULNERABLE: "1", LAB_CONTAINER: "1", LAB_DB_PATH: /app/runtime/chiqui.sqlite}
+    volumes: ["chiqui-lab:/app/runtime"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  viapass-lab:
+    profiles: [lab]
+    build: {context: ., dockerfile: apps/viapass/Dockerfile}
+    ports: ["127.0.0.1:8082:8082"]
+    environment: {LAB_MODE: vulnerable, LAB_ALLOW_VULNERABLE: "1", LAB_CONTAINER: "1", LAB_DB_PATH: /app/runtime/viapass.sqlite, PORT: "8082"}
+    volumes: ["viapass-lab:/app/runtime"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  chiqui-secure:
+    profiles: [secure]
+    build: {context: ., dockerfile: apps/chiqui-market/Dockerfile}
+    ports: ["127.0.0.1:8181:8081"]
+    environment: {LAB_MODE: secure, LAB_CONTAINER: "1", LAB_DB_PATH: /app/runtime/chiqui.sqlite}
+    volumes: ["chiqui-secure:/app/runtime"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  viapass-secure:
+    profiles: [secure]
+    build: {context: ., dockerfile: apps/viapass/Dockerfile}
+    ports: ["127.0.0.1:8182:8082"]
+    environment: {LAB_MODE: secure, LAB_CONTAINER: "1", LAB_DB_PATH: /app/runtime/viapass.sqlite, PORT: "8082"}
+    volumes: ["viapass-secure:/app/runtime"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  chiqui-lab:
+  viapass-lab:
+  chiqui-secure:
+  viapass-secure:

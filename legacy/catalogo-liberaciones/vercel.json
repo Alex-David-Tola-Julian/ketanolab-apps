@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.7.4",
+      "includeFiles": "{lib,data}/**"
+    }
+  },
+  "routes": [
+    { "src": "^/$", "dest": "/api/catalogo.php" },
+    { "src": "^/interno/?$", "dest": "/api/interno.php" },
+    { "src": "^/.+", "status": 404, "dest": "/api/404" }
+  ]
+}

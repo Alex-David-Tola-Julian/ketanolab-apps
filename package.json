@@ -1,0 +1,21 @@
+{
+  "name": "ketanolab-audit-labs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.0.0 <25" },
+  "scripts": {
+    "start": "node scripts/lab.mjs start",
+    "lab": "node scripts/lab.mjs start --mode=vulnerable",
+    "secure": "node scripts/lab.mjs start --mode=secure",
+    "reset": "node scripts/lab.mjs reset",
+    "backup": "node scripts/lab.mjs backup",
+    "restore": "node scripts/lab.mjs restore",
+    "preview": "node scripts/preview.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
+    "baseline": "node scripts/baseline.mjs",
+    "capture": "node scripts/capture.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

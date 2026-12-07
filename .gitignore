@@ -1,4 +1,15 @@
 .vercel
+node_modules/
+runtime/
+backups/
+dist/
+artifacts/
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite-wal
+*.sqlite-shm
 
 .vercel
 .env*
